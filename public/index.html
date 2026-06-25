@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Controle de Garagem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-slate-950 text-slate-100">
+    <main class="mx-auto flex min-h-screen max-w-7xl flex-col gap-6 p-4 md:p-8">
+      <section class="cartao-principal overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-2xl shadow-black/30 md:p-8">
+        <div class="grid gap-6 lg:grid-cols-[1.4fr_0.6fr] lg:items-center">
+          <div>
+            <p class="mb-3 inline-flex rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.35em] text-emerald-300">Sistema de garagem</p>
+            <h1 class="max-w-3xl text-3xl font-black tracking-tight text-white md:text-5xl">Controle de entrada, saída e cobrança de veículos em uma base simples e funcional.</h1>
+            <p class="mt-4 max-w-2xl text-sm leading-6 text-slate-300 md:text-base">A garagem trabalha com 30 vagas, cobrança de R$ 5 a cada fração de 30 minutos e tolerância de 5 minutos por fração. O veículo pode retornar no dia seguinte sem conflito porque a tabela de registros mantém o histórico.</p>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+            <article class="cartao-estatistica rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+              <p class="text-xs uppercase tracking-[0.25em] text-slate-400">Capacidade</p>
+              <strong id="valorCapacidade" class="mt-2 block text-3xl font-black text-white">30</strong>
+            </article>
+            <article class="cartao-estatistica rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+              <p class="text-xs uppercase tracking-[0.25em] text-slate-400">Ocupadas</p>
+              <strong id="valorOcupadas" class="mt-2 block text-3xl font-black text-amber-300">0</strong>
+            </article>
+            <article class="cartao-estatistica rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+              <p class="text-xs uppercase tracking-[0.25em] text-slate-400">Disponíveis</p>
+              <strong id="valorDisponiveis" class="mt-2 block text-3xl font-black text-emerald-300">30</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid gap-6 xl:grid-cols-2">
+        <article class="cartao-painel rounded-3xl border border-slate-800 bg-slate-900/70 p-6">
+          <div class="mb-5 flex items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-white">Registrar entrada</h2>
+              <p class="text-sm text-slate-400">Cria ou atualiza o veículo e gera um registro ativo.</p>
+            </div>
+            <span class="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">Entrada</span>
+          </div>
+
+          <form id="formularioEntrada" class="grid gap-4 md:grid-cols-3">
+            <label class="grupo-campo md:col-span-1">
+              <span>Placa</span>
+              <input name="placa" type="text" placeholder="ABC1D23" required />
+            </label>
+            <label class="grupo-campo md:col-span-1">
+              <span>Modelo</span>
+              <input name="modelo" type="text" placeholder="Onix" required />
+            </label>
+            <label class="grupo-campo md:col-span-1">
+              <span>Cor</span>
+              <input name="cor" type="text" placeholder="Prata" required />
+            </label>
+            <button class="botao-acao md:col-span-3" type="submit">Salvar entrada</button>
+          </form>
+        </article>
+
+        <article class="cartao-painel rounded-3xl border border-slate-800 bg-slate-900/70 p-6">
+          <div class="mb-5 flex items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-white">Registrar saída</h2>
+              <p class="text-sm text-slate-400">Finaliza a cobrança do veículo informado.</p>
+            </div>
+            <span class="rounded-full bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-300">Saída</span>
+          </div>
+
+          <form id="formularioSaida" class="grid gap-4 md:grid-cols-[1fr_auto]">
+            <label class="grupo-campo">
+              <span>Placa</span>
+              <input name="placa" type="text" placeholder="ABC1D23" required />
+            </label>
+            <button class="botao-acao self-end" type="submit">Dar saída</button>
+          </form>
+
+          <div id="previsaoCobranca" class="mt-4 rounded-2xl border border-slate-800 bg-slate-950/70 p-4 text-sm text-slate-300">
+            A cobrança será calculada automaticamente na saída.
+          </div>
+        </article>
+      </section>
+
+      <section class="grid gap-6 xl:grid-cols-2">
+        <article class="cartao-painel rounded-3xl border border-slate-800 bg-slate-900/70 p-6">
+          <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-xl font-bold text-white">Veículos cadastrados</h2>
+            <span class="text-sm text-slate-400" id="contadorVeiculos">0 veículos</span>
+          </div>
+          <div class="envoltorio-tabela overflow-hidden rounded-2xl border border-slate-800">
+            <table class="min-w-full divide-y divide-slate-800 text-left text-sm">
+              <thead class="bg-slate-950/80 text-slate-300">
+                <tr>
+                  <th class="px-4 py-3">Placa</th>
+                  <th class="px-4 py-3">Modelo</th>
+                  <th class="px-4 py-3">Cor</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaVeiculos" class="divide-y divide-slate-800 bg-slate-900/40 text-slate-200"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="cartao-painel rounded-3xl border border-slate-800 bg-slate-900/70 p-6">
+          <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-xl font-bold text-white">Registros recentes</h2>
+            <span class="text-sm text-slate-400" id="contadorRegistros">0 registros</span>
+          </div>
+          <div class="envoltorio-tabela overflow-hidden rounded-2xl border border-slate-800">
+            <table class="min-w-full divide-y divide-slate-800 text-left text-sm">
+              <thead class="bg-slate-950/80 text-slate-300">
+                <tr>
+                  <th class="px-4 py-3">Placa</th>
+                  <th class="px-4 py-3">Entrada</th>
+                  <th class="px-4 py-3">Saída</th>
+                  <th class="px-4 py-3">Valor</th>
+                  <th class="px-4 py-3">Situação</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaRegistros" class="divide-y divide-slate-800 bg-slate-900/40 text-slate-200"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid gap-6 lg:grid-cols-2">
+        <article class="cartao-painel rounded-3xl border border-slate-800 bg-slate-900/70 p-6">
+          <h2 class="mb-3 text-xl font-bold text-white">Veículos ativos</h2>
+          <div id="veiculosAtivos" class="space-y-3 text-sm text-slate-300"></div>
+        </article>
+
+        <article class="cartao-painel rounded-3xl border border-slate-800 bg-slate-900/70 p-6">
+          <h2 class="mb-3 text-xl font-bold text-white">Mensagens do sistema</h2>
+          <div id="mensagemStatus" class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 text-sm text-slate-300">Pronto para receber entradas e saídas.</div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

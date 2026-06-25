@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Veiculo {
+  id      Int    @id @default(autoincrement())
+  placa   String @unique
+  modelo  String
+  cor     String
+}
+
+model Registro {
+  id        Int      @id @default(autoincrement())
+  placa     String
+  entrada   DateTime @default(now())
+  saida     DateTime?
+  valorPago Float?
+  ativo     Boolean  @default(true)
+}

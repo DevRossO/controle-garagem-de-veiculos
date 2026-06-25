@@ -1,0 +1,23 @@
+{
+  "name": "controle-garagem-de-veiculos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "iniciar": "node server.js",
+    "desenvolvimento": "nodemon server.js",
+    "prisma:gerar": "prisma generate",
+    "prisma:migrar": "prisma migrate dev",
+    "prisma:empurrar": "prisma db push"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.10.0",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10",
+    "prisma": "^6.10.0"
+  }
+}
